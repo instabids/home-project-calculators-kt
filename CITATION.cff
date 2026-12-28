@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "InstaBids Home Project Calculators (Kotlin)"
+message: "If you use this software in research, journalism, or engineering tools, please cite it using these metadata."
+type: software
+version: "1.0.0"
+date-released: "2026-12-28"
+license: MIT
+repository-code: "https://github.com/instabids/home-project-calculators-kt"
+url: "https://instabids.ai/us/calculators"
+authors:
+  - name: "InstaBids Labs, Inc."
+    website: "https://instabids.ai"
+keywords:
+  - kotlin
+  - android
+  - jvm
+  - construction-calculator
+  - open-standard
+  - ohqs
+  - home-improvement
+abstract: "Zero-dependency Kotlin library implementing 36 pure-math residential trade geometry, sizing, and material-quantity calculators plus Open Home Quote Standard (OHQS v1.7.0) offline data classes and validators. Physical quantities only — zero invented dollar prices."

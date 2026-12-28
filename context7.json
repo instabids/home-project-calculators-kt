@@ -1,0 +1,12 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "InstaBids Home Project Calculators (Kotlin)",
+  "description": "Zero-dependency Kotlin 2.1 (stdlib-only) library of 36 pure-math residential trade geometry, sizing, and material-quantity calculators plus Open Home Quote Standard (OHQS v1.7.0) offline data classes and validators for Android, KMP/JVM, Ktor, and Spring Boot.",
+  "folders": ["src/main/kotlin", "src/test/kotlin"],
+  "excludeFolders": [".git", ".github", "target"],
+  "rules": [
+    "Keep zero third-party runtime dependencies beyond kotlin-stdlib.",
+    "Never invent or estimate dollar prices or contractor ratings; compute physical geometry, engineering sizing, material quantities, and structured OHQS scope validation only.",
+    "Preserve 11-language numeric parity across TypeScript, Python, Go, Swift, Rust, PHP, C#, Java, Ruby, Dart, and Kotlin."
+  ]
+}

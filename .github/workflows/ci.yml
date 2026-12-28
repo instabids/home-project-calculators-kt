@@ -1,0 +1,31 @@
+name: Kotlin CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Compile with -Werror, run JUnit 5 suite, and build JARs
+        run: mvn -B clean test package
+      - name: Verify release JARs and zero-dollar hygiene
+        run: |
+          test -f target/home-project-calculators-kt-1.0.0.jar
+          test -f target/home-project-calculators-kt-1.0.0-sources.jar
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          for p in Path("src/main/kotlin").rglob("*.kt"):
+              txt = p.read_text(encoding="utf-8")
+              assert not re.search(r"\$\d", txt), f"Unexpected dollar figure in {p}"
+          print("KOTLIN_CI_HYGIENE_OK")
+          PY
